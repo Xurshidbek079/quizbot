@@ -14,18 +14,19 @@ load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 WELCOME = (
-    "👋 Welcome to Flashcard Bot!\n\n"
-    "Commands:\n"
-    "  /add word - translation  — add a word pair\n"
-    "  /quiz                    — start a quiz\n"
-    "  /list                    — show all your words\n"
-    "  /delete word             — remove a word\n"
-    "  /stats                   — today's score\n"
+    "👋 *Welcome to Flashcard Bot!*\n\n"
+    "*Commands:*\n"
+    "/add `word - translation` — add a word pair\n"
+    "/quiz — start a quiz session\n"
+    "/list — show all your words\n"
+    "/delete `word` — remove a word\n"
+    "/stats — today's score\n\n"
+    "Example: `/add hello - привет`"
 )
 
 
 async def cmd_start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(WELCOME)
+    await update.message.reply_text(WELCOME, parse_mode="Markdown")
 
 
 async def cmd_add(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
